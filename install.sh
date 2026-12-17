@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Mate installer for macOS.  Usage:  curl -fsSL https://mate.nirbosco.com/install.sh | bash
-# Downloads Mate into ~/Documents/Mate and checks what you need. Installs nothing without telling you.
+# Downloads Mate into ~/Mate (your home folder, outside iCloud) and checks what you need. Installs nothing without telling you.
 set -euo pipefail
 
 URL="${MATE_URL:-https://mate.nirbosco.com/mate.zip}"
-DEST="${MATE_DIR:-$HOME/Documents/Mate}"
+DEST="${MATE_DIR:-$HOME/Mate}"
 ok()   { printf "  \033[32m✓\033[0m %s\n" "$1"; }
 miss() { printf "  \033[33m•\033[0m %s\n" "$1"; }
 
@@ -34,7 +34,7 @@ echo ""
 if [ -e "$DEST" ]; then
   echo "A Mate folder already exists at: $DEST"
   echo "To avoid overwriting your memory and projects, nothing was downloaded."
-  echo "To install somewhere else: MATE_DIR=~/Documents/Mate2 bash install.sh"
+  echo "To install somewhere else: MATE_DIR=~/Mate2 bash install.sh"
   exit 0
 fi
 

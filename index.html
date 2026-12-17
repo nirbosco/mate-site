@@ -71,6 +71,9 @@
   .shortcut a { color: #efe9de; }
   .shortcut code { display: block; background: transparent; color: #efe9de; padding: 0; word-break: break-all; text-align: left; }
   .shortcut button { margin-top: 10px; background: transparent; color: #efe9de; border: 1px solid #6b655b; border-radius: 6px; padding: 5px 12px; font: 500 .85rem "Heebo", sans-serif; cursor: pointer; }
+  .where { border: 2px solid var(--accent); border-radius: 10px; padding: 12px 16px; margin: 0 0 16px; }
+  .where p { margin: 0; }
+  .where .where-label { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
   .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 700; padding: 13px 26px; border-radius: 8px; font-size: 1.05rem; margin: 4px 0 10px; }
   .btn:hover { background: var(--accent-2); }
 
@@ -102,6 +105,96 @@
   footer { border-top: 1px solid var(--line); padding-block: 26px 40px; color: var(--ink-2); font-size: .88rem; }
   footer p { margin: 0 0 6px; }
 
+
+  /* ---------- demo player ---------- */
+  .demo { padding-bottom: 36px; }
+  .demo-head h2 { margin-bottom: 4px; }
+  .demo-head p { color: var(--ink-2); margin: 0 0 16px; }
+  .d-player { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .d-stage { position: relative; overflow: hidden; border-radius: 10px; direction: ltr; background: #cfd6dc; }
+  .d-screen { position: absolute; top: 0; left: 0; width: 960px; height: 540px; transform-origin: 0 0; font: 14px/1.4 system-ui, "Segoe UI", -apple-system, sans-serif; color: #1f2328; }
+  .os-win .d-screen { background: linear-gradient(135deg, #1f4e8c, #3a7bd5 60%, #7fb0ea); }
+  .os-mac .d-screen { background: linear-gradient(160deg, #4b3f72, #a0607a 55%, #e3a37a); }
+  .d-desk { position: absolute; inset: 0; }
+  .d-big { position: absolute; inset: 0; margin: auto; width: 230px; height: 64px; border-radius: 40px; border: 0; background: var(--accent); color: var(--accent-ink); font: 700 1.15rem "Heebo", sans-serif; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.3); z-index: 5; }
+  .d-player.started .d-big { display: none; }
+  .d-cursor { position: absolute; top: 0; left: 0; width: 22px; height: 22px; margin: -2px 0 0 -3px; z-index: 50; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+  .d-cursor.down { transform-origin: 0 0; }
+  .d-cursor.down svg { transform: scale(.85); }
+  .d-capbar { padding: 14px 6px 6px; min-height: 92px; }
+  .d-label { margin: 0; color: var(--mark); font-weight: 700; font-size: .95rem; }
+  .d-cap { margin: 2px 0 0; font-size: 1.2rem; font-weight: 500; }
+  .d-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
+  .d-controls > button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); font-size: 1rem; cursor: pointer; color: var(--ink); }
+  .d-controls > .d-play { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .d-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-inline-start: 8px; }
+  .d-chips button { border: 1px solid var(--line); background: transparent; border-radius: 20px; padding: 4px 12px 4px 10px; font: 500 .85rem "Heebo", sans-serif; cursor: pointer; color: var(--ink-2); }
+  .d-chips button span { display: inline-block; min-width: 1.2em; font-weight: 700; color: var(--mark); margin-inline-end: 4px; }
+  .d-chips button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .d-chips button.on span { color: #f0b48f; }
+  .d-files-dl { margin: 12px 0 0; font-size: .9rem; color: var(--ink-2); }
+  .record .d-files-dl { display: none; }
+  .step-demo { font: 500 .9rem "Heebo", sans-serif; margin-inline-start: auto; background: transparent; border: 1px solid var(--line); border-radius: 20px; padding: 3px 12px; color: var(--accent); cursor: pointer; white-space: nowrap; }
+  .step-demo:hover { border-color: var(--accent); }
+  /* mock UI */
+  .d-w { position: absolute; background: #fff; border-radius: 8px; box-shadow: 0 18px 50px rgba(0,0,0,.35); overflow: hidden; display: flex; flex-direction: column; transition: opacity .3s; }
+  .os-mac .d-w { border-radius: 11px; }
+  .d-bar { height: 34px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: #eef0f3; border-bottom: 1px solid #dde1e6; font-size: 13px; color: #555; }
+  .os-mac .d-bar { justify-content: flex-start; gap: 14px; background: #ecebeb; }
+  .d-dots i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; background: #ff5f57; }
+  .d-dots i:nth-child(2) { background: #febc2e; } .d-dots i:nth-child(3) { background: #28c840; }
+  .d-ctl { letter-spacing: 2px; color: #777; }
+  .d-body { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .d-url { margin: 10px 14px 0; padding: 7px 12px; border-radius: 16px; background: #f1f3f5; color: #444; font-size: 13px; min-height: 32px; }
+  .d-page { flex: 1; display: flex; }
+  .d-center { margin: auto; text-align: center; padding: 20px; }
+  .d-center h4 { font-size: 24px; margin: 0 0 18px; }
+  .d-center p { margin: 0 0 16px; }
+  .d-pad { padding: 18px 22px; }
+  .d-btn { display: inline-block; background: #1a6ed8; color: #fff; padding: 10px 22px; border-radius: 7px; font-weight: 600; transition: transform .12s, background .2s; }
+  .os-mac .d-btn { background: #0a84ff; }
+  .d-btn.pressed, .d-file.pressed, .d-plan.pressed { transform: scale(.94); }
+  .d-ok { margin-top: 14px; color: #1d7a3a; font-weight: 700; }
+  .d-plans { display: flex; gap: 12px; justify-content: center; margin-bottom: 18px; }
+  .d-plan { width: 150px; padding: 18px 10px; border: 2px solid #e2e4e8; border-radius: 10px; }
+  .d-plan small { display: block; color: #666; font-size: 12px; margin-top: 4px; }
+  .d-plan.sel { border-color: #c96442; background: #fdf3ee; }
+  .d-bar2 { width: 320px; height: 8px; border-radius: 4px; background: #e6e8eb; margin: 18px auto 0; overflow: hidden; }
+  .d-bar2 i { display: block; height: 100%; width: 0; background: #1a6ed8; }
+  .d-bar2.run i { width: 100%; transition: width 1.8s linear; }
+  .d-app { flex: 1; display: flex; flex-direction: column; background: #faf9f5; }
+  .d-tabs { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #e8e6df; }
+  .d-tabs span { padding: 5px 14px; border-radius: 6px; color: #666; }
+  .d-tabs .hl, .d-file.hl { background: #ffe9b8; color: #000; outline: 2px solid #e0a325; }
+  .d-empty { margin: auto; text-align: center; color: #666; }
+  .d-term { flex: 1; background: #101418; color: #e6e6e6; font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; padding: 14px; }
+  .os-win .d-term { background: #012456; }
+  .d-term .p { color: #7ee787; }
+  .d-files { flex: 1; display: flex; }
+  .d-side { width: 150px; background: #f6f7f9; border-right: 1px solid #e5e7ea; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #444; }
+  .d-side b { font-size: 11px; color: #999; }
+  .d-list { flex: 1; padding: 10px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; }
+  .d-file { padding: 8px 10px; border-radius: 6px; display: flex; align-items: center; gap: 8px; width: 150px; transition: transform .12s; background: #fff; }
+  .d-ico { font-size: 20px; }
+  .d-ghost { position: absolute; top: 0; left: 0; z-index: 40; opacity: .85; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+  .d-ctx { position: absolute; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.3); padding: 6px; z-index: 20; width: 190px; }
+  .d-ctx div { padding: 7px 12px; border-radius: 5px; }
+  .d-ctx div:nth-child(2) { background: #e8f0fe; }
+  .d-input { border: 1px solid #b9c0c8; border-radius: 4px; padding: 7px 10px; margin: 8px 0 18px; min-height: 34px; font-family: ui-monospace, Consolas, monospace; }
+  .d-store { padding: 18px; }
+  .d-card { width: 260px; border: 1px solid #e2e4e8; border-radius: 10px; padding: 16px; }
+  .d-card b { display: block; font-size: 17px; } .d-card small { display: block; color: #666; margin-bottom: 12px; }
+  .d-chat { flex: 1; display: flex; flex-direction: column; padding: 16px 22px; font: 17px/1.6 "Heebo", sans-serif; }
+  .d-msgs { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .d-me { align-self: flex-start; background: #ece9e1; padding: 8px 14px; border-radius: 14px; }
+  .d-ai { align-self: flex-end; max-width: 80%; line-height: 1.6; }
+  .d-compose { border: 1px solid #ddd8cc; border-radius: 12px; padding: 12px 14px; min-height: 46px; background: #fff; }
+  .hidden { display: none !important; }
+  @media (max-width: 560px) { .d-cap { font-size: 1.05rem; } .d-chips { margin: 6px 0 0; } }
+
+  .record .wrap > *:not(.demo), .record .demo-head, .record .d-controls { display: none !important; }
+  .record .wrap { max-width: none; padding: 0; } .record .demo { padding: 0; } .record .d-player { border: 0; border-radius: 0; padding: 0; } .record .d-stage { border-radius: 0; }
+  .record .d-capbar { padding: 14px 24px; min-height: 0; height: 110px; }
   .os-win [data-os="mac"], .os-mac [data-os="win"] { display: none !important; }
 
   @media (max-width: 900px) {
@@ -139,6 +232,31 @@
     </div>
   </div>
 
+
+  <section class="demo" id="demo" aria-label="הדגמה">
+    <div class="demo-head">
+      <h2>צפו קודם: כל התהליך, שלב אחר שלב</h2>
+      <p>הדגמה של כשתי דקות, למחשב שבחרתם למעלה. המסכים בה מאוירים לפי המסכים האמיתיים. אפשר לעצור, לחזור ולקפוץ לכל שלב.</p>
+    </div>
+    <div class="d-player">
+      <div class="d-stage">
+        <div class="d-screen">
+          <div class="d-desk"></div>
+          <div class="d-cursor"><svg viewBox="0 0 22 22" width="22" height="22"><path d="M3 2 L3 18 L7.5 13.8 L10.6 20 L13.4 18.7 L10.4 12.6 L16.5 12.6 Z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+        </div>
+        <button type="button" class="d-big">▶ הפעלת ההדגמה</button>
+      </div>
+      <div class="d-capbar"><p class="d-label"></p><p class="d-cap" aria-live="polite"></p></div>
+      <div class="d-controls">
+        <button type="button" class="d-prev" aria-label="השלב הקודם">→</button>
+        <button type="button" class="d-play" aria-label="הפעלה">▶</button>
+        <button type="button" class="d-next" aria-label="השלב הבא">←</button>
+        <div class="d-chips"></div>
+      </div>
+      <p class="d-files-dl">להורדת ההדגמה כסרטון, למשל כדי לשלוח למישהו: <a href="media/mate-demo-windows.mp4" download>Windows</a> · <a href="media/mate-demo-mac.mp4" download>Mac</a></p>
+    </div>
+  </section>
+
   <div class="layout">
     <nav class="toc" aria-label="תוכן המדריך">
       <p>במדריך</p>
@@ -166,7 +284,7 @@
       </div>
 
       <section class="step" id="s1">
-        <h3><span class="n">1</span>מנוי Claude בתשלום</h3>
+        <h3><span class="n">1</span>מנוי Claude בתשלום<button type="button" class="step-demo" data-step="1">▶ הדגמה</button></h3>
         <p class="why">Mate רצה בתוך Claude, ומשתמשת בחלק שנקרא Claude Code. הוא כלול רק במנויים בתשלום.</p>
         <ol>
           <li>היכנסו ל-<a href="https://claude.ai">claude.ai</a> והירשמו, או התחברו אם כבר יש לכם חשבון.</li>
@@ -177,7 +295,7 @@
       </section>
 
       <section class="step" id="s2">
-        <h3><span class="n">2</span>אפליקציית Claude למחשב</h3>
+        <h3><span class="n">2</span>אפליקציית Claude למחשב<button type="button" class="step-demo" data-step="2">▶ הדגמה</button></h3>
         <p class="why">באפליקציה יש לשונית בשם <b>Code</b>, ובה Mate עובדת. האתר בדפדפן לא מספיק, כי Mate צריכה לקרוא ולכתוב קבצים בתיקייה במחשב שלכם.</p>
         <ol>
           <li>היכנסו ל-<a href="https://claude.ai/download">claude.ai/download</a>.</li>
@@ -189,7 +307,7 @@
       </section>
 
       <section class="step" id="s3">
-        <h3><span class="n">3</span>תוכנות עזר: Python ו-Node.js</h3>
+        <h3><span class="n">3</span>תוכנות עזר: Python ו-Node.js<button type="button" class="step-demo" data-step="3">▶ הדגמה</button></h3>
         <p class="why">Mate צריכה כמה תוכנות עזר. <b>Python</b> מריץ את הכלים שלה, למשל את בודק העברית האוטומטי. <b>Node.js</b> מריץ את מנוע העיצוב ואת הכלים לבניית אתרים. <span data-os="win">ב-Windows צריך גם את <b>Git</b>, שבעזרתו Claude מריץ פקודות. </span>מתקינים פעם אחת ושוכחים מזה.</p>
 
         <div data-os="win">
@@ -236,23 +354,35 @@
       <div class="part-head" id="part2">
         <p class="kicker">חלק ב</p>
         <h2>התקנת Mate</h2>
-        <p>Mate היא תיקייה של קבצים. אתם מורידים אותה, פורסים אותה בתיקיית המסמכים, וזהו.</p>
+        <p>Mate היא תיקייה של קבצים. אתם מורידים אותה ופורסים אותה במקום קבוע במחשב, וזהו.</p>
       </div>
 
       <section class="step" id="s4">
-        <h3><span class="n">4</span>הורדה ופריסה</h3>
-        <p class="why">ההורדה היא קובץ zip, כלומר תיקייה ארוזה. צריך "לחלץ" אותו כדי לקבל תיקייה רגילה.</p>
+        <h3><span class="n">4</span>הורדה ופריסה<button type="button" class="step-demo" data-step="4">▶ הדגמה</button></h3>
+        <p class="why">ההורדה היא קובץ zip, כלומר תיקייה ארוזה. "מחלצים" אותו כדי לקבל תיקייה רגילה בשם <b>Mate</b>, ושמים אותה במקום קבוע.</p>
+
+        <div class="where">
+          <p class="where-label">איפה התיקייה צריכה לשבת</p>
+          <p data-os="win"><code>C:\Mate</code>, ישר על הכונן הראשי. זה הנתיב הכי קצר, וכך התיקייה נשארת על המחשב ולא נכנסת ל-OneDrive.</p>
+          <p data-os="mac">בתיקיית הבית שלכם, זו עם סמל הבית והשם שלכם. התיקייה תהיה <code>/Users/השם-שלכם/Mate</code>. תיקיית הבית לא מסונכרנת ל-iCloud.</p>
+        </div>
+
         <a class="btn" href="mate.zip" download>הורדת Mate</a>
         <ol data-os="win">
           <li>פתחו את תיקיית <b>הורדות</b> (Downloads) ומצאו את <b>mate.zip</b>.</li>
           <li>לחצו עליו בכפתור הימני של העכבר ובחרו <b>חלץ הכול</b> (Extract All).</li>
-          <li>בחלון שנפתח לחצו <b>עיון</b> (Browse), בחרו את תיקיית <b>מסמכים</b> (Documents) ולחצו <b>חלץ</b>.</li>
+          <li>ייפתח חלון עם תיבת נתיב. מחקו את מה שכתוב בה, הקלידו <code>C:\</code> ולחצו <b>חלץ</b> (Extract).</li>
+          <li>תיפתח התיקייה <code>C:\</code>, ובתוכה תיקייה חדשה בשם <b>Mate</b>.</li>
+          <li>הופיעה הודעה שאין הרשאה? זה קורה במחשבים של עבודה. במקום <code>C:\</code> הקלידו <code>C:\Users\</code> ואחריו את שם המשתמש שלכם במחשב, למשל <code>C:\Users\dana</code>.</li>
         </ol>
         <ol data-os="mac">
           <li>פתחו את תיקיית <b>Downloads</b> ולחצו פעמיים על <b>mate.zip</b>. תופיע תיקייה בשם <b>Mate</b>.</li>
-          <li>גררו את התיקייה <b>Mate</b> לתיקיית <b>Documents</b>.</li>
+          <li>פתחו חלון Finder חדש ולחצו <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>H</kbd>. זו תיקיית הבית שלכם.</li>
+          <li>גררו את התיקייה <b>Mate</b> מתוך Downloads לתוך תיקיית הבית.</li>
         </ol>
-        <div class="done"><b>✓ הצלחתם אם:</b> בתיקיית המסמכים יש תיקייה בשם <b>Mate</b>, ובתוכה קבצים כמו <code>AGENTS.md</code> ו-<code>README.md</code>.</div>
+        <div class="done"><b>✓ הצלחתם אם:</b> <span data-os="win">כשפותחים את <code>C:\Mate</code></span><span data-os="mac">כשפותחים את Mate בתיקיית הבית</span> רואים בפנים קבצים כמו <code>AGENTS.md</code> ו-<code>README.md</code>, ולא עוד תיקייה בשם Mate בתוך Mate.</div>
+
+        <div class="stuck"><b>למה לא בענן?</b> אל תשימו את Mate בתוך OneDrive, iCloud, Dropbox או Google Drive. תוכנת הסנכרון עלולה להתנגש עם Mate באמצע כתיבה, ולפעמים היא משאירה במחשב רק "קיצור" לקובץ, ו-Mate לא מצליחה לקרוא אותו. לגיבוי, כתבו ל-Mate <b>"תגבה את עצמך ל-GitHub"</b>. היא תשמור עותק פרטי בחשבון שלכם, ותעדכן אותו כשתבקשו.</div>
 
         <div class="shortcut" data-os="win">
           <p>קיצור דרך למי שמרגיש בנוח: פקודה אחת ב-PowerShell בודקת מה חסר, מורידה ופורסת. (<a href="install.ps1">מה היא עושה</a>)</p>
@@ -273,18 +403,18 @@
       </div>
 
       <section class="step" id="s5">
-        <h3><span class="n">5</span>פותחים את Mate ב-Claude</h3>
+        <h3><span class="n">5</span>פותחים את Mate ב-Claude<button type="button" class="step-demo" data-step="5">▶ הדגמה</button></h3>
         <ol>
           <li>פתחו את אפליקציית Claude ועברו ללשונית <b>Code</b>.</li>
           <li>פתחו שיחה חדשה. Claude יבקש לבחור <b>תיקיית עבודה</b> (folder).</li>
-          <li>בחרו את התיקייה <b>Mate</b> שבתוך המסמכים. חשוב לבחור את <b>Mate</b> עצמה, ולא את תיקיית המסמכים כולה.</li>
+          <li>בחרו את התיקייה <b>Mate</b> <span data-os="win">(<code>C:\Mate</code>)</span><span data-os="mac">שבתיקיית הבית</span>. חשוב לבחור את <b>Mate</b> עצמה, ולא את התיקייה שמעליה.</li>
           <li>אם Claude שואל אם לסמוך על התיקייה (Trust), אשרו.</li>
         </ol>
         <div class="done"><b>✓ הצלחתם אם:</b> כשאתם כותבים <b>"מי אתה?"</b>, Claude עונה שהוא ראש המטה של Mate.</div>
       </section>
 
       <section class="step" id="s6">
-        <h3><span class="n">6</span>כותבים "תכיר אותי"</h3>
+        <h3><span class="n">6</span>כותבים "תכיר אותי"<button type="button" class="step-demo" data-step="6">▶ הדגמה</button></h3>
         <p class="why">זו ההיכרות. Mate לומדת מי אתם, על מה אתם עובדים ואיך אתם כותבים, וכל מה שהיא עושה אחר כך נבנה על זה.</p>
         <ol>
           <li>כתבו בשיחה: <b>תכיר אותי</b>.</li>
@@ -339,7 +469,7 @@
       </div>
       <dl class="gloss">
         <dt>Claude Code</dt><dd>החלק ב-Claude שיודע לעבוד עם קבצים במחשב שלכם. באפליקציה הוא נמצא בלשונית Code.</dd>
-        <dt>תיקיית עבודה</dt><dd>התיקייה ש-Claude עובד בתוכה. אצלכם זו התיקייה Mate.</dd>
+        <dt>תיקיית עבודה</dt><dd>התיקייה ש-Claude עובד בתוכה. אצלכם זו התיקייה Mate. היא גם "המוח" של Mate: כל מה שהיא יודעת עליכם שמור שם, בקבצים שאפשר לפתוח ולקרוא. לא צריך שום תוכנה נוספת בשביל זה.</dd>
         <dt>zip וחילוץ</dt><dd>zip הוא תיקייה ארוזה בקובץ אחד. "חילוץ" פותח אותו בחזרה לתיקייה רגילה.</dd>
         <dt>Python, Node.js</dt><dd>תוכנות שמריצות את הכלים של Mate. מתקינים פעם אחת ולא נוגעים בהן יותר.</dd>
         <dt>PowerShell / Terminal</dt><dd>חלון שמקלידים בו פקודות. צריך אותו רק פעם אחת, בשלב ההכנה.</dd>
@@ -378,7 +508,7 @@
       </details>
       <details>
         <summary>איפה נשמר המידע שלי?</summary>
-        <p>בתיקייה Mate במחשב שלכם. הפרופיל, הזיכרון והפרויקטים הם קבצי טקסט שאפשר לפתוח, לתקן, לגבות ולמחוק. כשתצא גרסה חדשה, המידע הזה לא יימחק.</p>
+        <p>בתיקייה Mate במחשב שלכם, ורק שם. הפרופיל, הזיכרון והפרויקטים הם קבצי טקסט שאפשר לפתוח, לתקן ולמחוק. Claude מציג אותם בצורה קריאה, כך שלא צריך תוכנה נוספת. כשתצא גרסה חדשה, המידע הזה לא יימחק.</p>
       </details>
     </main>
   </div>
@@ -388,18 +518,27 @@
     <p>מנוע העיצוב: <a href="https://github.com/pbakaus/impeccable">Impeccable</a> (Apache 2.0). Claude הוא סימן מסחרי של Anthropic. Mate אינה מוצר של Anthropic.</p>
   </footer>
 </div>
+<script src="demo.js"></script>
 <script>
   (function () {
     var body = document.body;
+    var player = window.MateDemo ? new window.MateDemo(document.querySelector('.d-player')) : null;
     function setOS(os) {
       body.classList.remove('os-win', 'os-mac');
       body.classList.add('os-' + os);
       document.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === os ? 'true' : 'false'); });
       try { localStorage.setItem('mate-os', os); } catch (e) {}
+      if (player) player.setOS(os);
     }
     var saved = null; try { saved = localStorage.getItem('mate-os'); } catch (e) {}
     setOS(saved || (/Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win'));
     document.querySelectorAll('[data-set]').forEach(function (b) { b.addEventListener('click', function () { setOS(b.dataset.set); }); });
+    document.querySelectorAll('.step-demo').forEach(function (b) {
+      b.addEventListener('click', function () { if (player) player.playStep(+b.dataset.step); });
+    });
+    var q = new URLSearchParams(location.search);
+    if (q.get('os')) setOS(q.get('os'));
+    if (q.has('record')) { document.body.classList.add('record'); if (player) { player.fit(); player.play(); } }
     document.querySelectorAll('.copy').forEach(function (b) {
       b.addEventListener('click', function () {
         var code = b.parentNode.querySelector('.cmd').textContent;

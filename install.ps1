@@ -1,9 +1,8 @@
 # Mate installer for Windows.  Usage (PowerShell):  irm https://mate.nirbosco.com/install.ps1 | iex
-# Downloads Mate into Documents\Mate and checks what you need. Installs nothing without telling you.
+# Downloads Mate into C:\Mate (a local folder, outside OneDrive) and checks what you need. Installs nothing without telling you.
 $ErrorActionPreference = "Stop"
 $Url  = if ($env:MATE_URL) { $env:MATE_URL } else { "https://mate.nirbosco.com/mate.zip" }
-$Docs = [Environment]::GetFolderPath("MyDocuments")
-$Dest = if ($env:MATE_DIR) { $env:MATE_DIR } else { Join-Path $Docs "Mate" }
+$Dest = if ($env:MATE_DIR) { $env:MATE_DIR } else { Join-Path $env:SystemDrive "Mate" }
 function Ok($t)   { Write-Host "  [v] $t" -ForegroundColor Green }
 function Miss($t) { Write-Host "  [ ] $t" -ForegroundColor Yellow }
 
