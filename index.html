@@ -3,281 +3,397 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mate · מטה: ראש המטה שלך, וצוות שלם שלומד אותך</title>
-<meta name="description" content="מערכת עבודה עם Claude: ראש מטה, תשעה אנשי צוות, ספריית סקילים בעברית, חיבורים לכלים שלך, ולמידה מהתיקונים שלך. הורדה והתקנה בדקה.">
-<meta property="og:title" content="Mate · מטה">
-<meta property="og:description" content="ראש המטה שלך, וצוות שלם שלומד אותך. מערכת עבודה עם Claude, בעברית.">
+<title>Mate: מדריך התקנה והפעלה למתחילים</title>
+<meta name="description" content="מדריך צעד אחר צעד, בלי ידע טכני: מה להתקין, איך להוריד את Mate, ואיך לעשות את העבודה הראשונה. Windows ו-Mac.">
+<meta property="og:title" content="Mate: מדריך התקנה והפעלה">
+<meta property="og:description" content="צוות AI שעובד בשבילכם, בעברית. מדריך צעד אחר צעד למי שמעולם לא התקין דבר כזה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f5f1ea;
-    --paper-2: #ece6dc;
-    --ink: #1d1b18;
-    --ink-2: #4a463f;
-    --line: #d8d0c3;
-    --accent: #1f4a3c;
-    --accent-ink: #f5f1ea;
-    --mark: #b8572a;
-    --measure: 68ch;
+    --paper: #f5f1ea; --paper-2: #ece6dc; --card: #fbf9f5;
+    --ink: #1d1b18; --ink-2: #4f4a42; --line: #d8d0c3;
+    --accent: #1f4a3c; --accent-2: #2b6352; --accent-ink: #f5f1ea;
+    --mark: #b8572a; --ok: #2f6b3f; --warn-bg: #f6e8d8;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font: 400 1.0625rem/1.75 "Heebo", system-ui, sans-serif;
-  }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.75 "Heebo", system-ui, sans-serif; }
   ::selection { background: var(--accent); color: var(--accent-ink); }
   a { color: var(--accent); text-underline-offset: .2em; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 1080px; margin-inline: auto; padding-inline: 24px; }
+  :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 4px; }
+  code, kbd { font: 500 .92em ui-monospace, "SF Mono", Consolas, monospace; background: var(--paper-2); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; background: var(--card); }
 
-  header.top { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
-  .logo { font: 700 1.25rem/1 "Frank Ruhl Libre", serif; letter-spacing: .01em; color: var(--ink); text-decoration: none; }
-  .logo span { color: var(--ink-2); font-weight: 500; }
-  header.top nav a { color: var(--ink-2); text-decoration: none; margin-inline-start: 22px; font-size: .95rem; }
-  header.top nav a:hover { color: var(--ink); }
+  .wrap { max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; }
+  .logo { font: 700 1.35rem/1 "Frank Ruhl Libre", serif; color: var(--ink); text-decoration: none; }
+  .top small { color: var(--ink-2); }
 
-  .hero { padding-block: 56px 72px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: end; }
-  h1 { font: 700 clamp(2.6rem, 6vw, 4.4rem)/1.08 "Frank Ruhl Libre", serif; margin: 0 0 22px; letter-spacing: -.01em; }
-  .lede { font-size: 1.25rem; line-height: 1.6; color: var(--ink-2); max-width: 34ch; margin: 0 0 32px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none;
-         font-weight: 700; padding: 14px 26px; border-radius: 8px; border: 0; cursor: pointer; font-size: 1.05rem; }
-  .btn:hover { background: #163a2f; }
-  .btn-quiet { color: var(--ink); font-weight: 500; }
-  .meta { color: var(--ink-2); font-size: .9rem; margin-top: 14px; }
+  .hero { padding-block: 40px 48px; max-width: 760px; }
+  h1 { font: 700 clamp(2.3rem, 5.4vw, 3.8rem)/1.1 "Frank Ruhl Libre", serif; margin: 0 0 18px; }
+  .lede { font-size: 1.2rem; color: var(--ink-2); margin: 0 0 10px; max-width: 60ch; }
+  .lede b { color: var(--ink); }
 
-  .terminal { background: var(--ink); color: #efe9de; border-radius: 12px; padding: 22px 22px 18px; direction: ltr; text-align: left; }
-  .terminal .label { direction: rtl; text-align: right; color: #b9b0a2; font-size: .85rem; margin: 0 0 10px; }
-  .terminal code { display: block; font: 500 .95rem/1.6 ui-monospace, "SF Mono", Menlo, monospace; word-break: break-all; }
-  .terminal button { margin-top: 14px; background: transparent; color: #efe9de; border: 1px solid #6b655b; border-radius: 6px;
-                     padding: 6px 14px; font: 500 .85rem "Heebo", sans-serif; cursor: pointer; }
-  .terminal button:hover { border-color: #efe9de; }
-  .terminal .alt { direction: rtl; text-align: right; color: #b9b0a2; font-size: .85rem; margin: 14px 0 0; }
-  .terminal .alt a { color: #efe9de; }
+  .os-pick { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-top: 28px; }
+  .os-pick p { margin: 0 0 14px; font-weight: 700; }
+  .os-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .os-buttons button { font: 700 1.05rem "Heebo", sans-serif; padding: 12px 26px; border-radius: 8px; border: 2px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; min-width: 140px; }
+  .os-buttons button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .os-pick .hint { font-weight: 400; color: var(--ink-2); font-size: .92rem; margin: 12px 0 0; }
 
-  section { padding-block: 72px; border-top: 1px solid var(--line); }
-  h2 { font: 700 clamp(1.8rem, 3.4vw, 2.4rem)/1.2 "Frank Ruhl Libre", serif; margin: 0 0 18px; }
-  h3 { font-size: 1.1rem; margin: 0 0 6px; }
-  p { margin: 0 0 16px; max-width: var(--measure); }
-  .intro { color: var(--ink-2); font-size: 1.125rem; max-width: 60ch; margin-bottom: 40px; }
+  .layout { display: grid; grid-template-columns: 230px 1fr; gap: 56px; align-items: start; padding-bottom: 40px; }
+  nav.toc { position: sticky; top: 20px; font-size: .95rem; }
+  nav.toc p { font-weight: 700; margin: 0 0 8px; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; border-inline-start: 2px solid var(--line); }
+  nav.toc li a { display: block; padding: 5px 14px; color: var(--ink-2); text-decoration: none; }
+  nav.toc li a:hover { color: var(--ink); }
+  nav.toc .part { font-weight: 700; color: var(--ink); padding-top: 12px; }
 
-  .team { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
-  .chief { background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: 32px; align-self: start; }
-  .chief h3 { font: 700 1.6rem/1.2 "Frank Ruhl Libre", serif; margin-bottom: 12px; }
-  .chief p { color: #d9e3dd; margin: 0; }
-  .roster { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
-  .roster li { break-inside: avoid; padding: 0 0 18px; }
-  .roster b { display: block; font-size: 1.05rem; }
-  .roster span { color: var(--ink-2); font-size: .98rem; }
+  .part-head { border-top: 1px solid var(--line); padding-top: 40px; margin-top: 16px; }
+  .part-head .kicker { color: var(--mark); font-weight: 700; margin: 0 0 4px; }
+  h2 { font: 700 clamp(1.7rem, 3.2vw, 2.3rem)/1.2 "Frank Ruhl Libre", serif; margin: 0 0 10px; }
+  .part-head p { color: var(--ink-2); max-width: 62ch; }
 
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-  .checklist { list-style: none; padding: 0; margin: 0; }
-  .checklist li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 7.5rem 1fr; gap: 16px; }
-  .checklist li:last-child { border-bottom: 0; }
-  .tag { font-size: .8rem; font-weight: 700; color: var(--accent); padding-top: 3px; }
-  .tag.opt { color: var(--ink-2); font-weight: 500; }
-  .checklist small { display: block; color: var(--ink-2); font-size: .92rem; margin-top: 2px; }
-  .aside { background: var(--paper-2); border-radius: 14px; padding: 28px 30px; align-self: start; }
-  .aside h3 { font: 700 1.35rem/1.3 "Frank Ruhl Libre", serif; margin-bottom: 10px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; margin: 22px 0; }
+  .step h3 { font-size: 1.3rem; margin: 0 0 4px; display: flex; gap: 12px; align-items: baseline; }
+  .step h3 .n { font: 700 1.6rem/1 "Frank Ruhl Libre", serif; color: var(--mark); min-width: 1.2em; }
+  .step .why { color: var(--ink-2); margin: 0 0 14px; }
+  .step ol, .step ul { margin: 0 0 12px; padding-inline-start: 1.3em; }
+  .step li { margin-bottom: 6px; }
+  .step p { margin: 0 0 12px; max-width: 70ch; }
+  .done { border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 14px; }
+  .done b { color: var(--ok); }
+  .stuck { background: var(--warn-bg); border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: .97rem; }
+  .shortcut { background: var(--ink); color: #efe9de; border-radius: 10px; padding: 16px 18px; margin-top: 14px; }
+  .shortcut p { color: #cfc6b8; font-size: .92rem; margin: 0 0 8px; }
+  .shortcut a { color: #efe9de; }
+  .shortcut code { display: block; background: transparent; color: #efe9de; padding: 0; word-break: break-all; text-align: left; }
+  .shortcut button { margin-top: 10px; background: transparent; color: #efe9de; border: 1px solid #6b655b; border-radius: 6px; padding: 5px 12px; font: 500 .85rem "Heebo", sans-serif; cursor: pointer; }
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 700; padding: 13px 26px; border-radius: 8px; font-size: 1.05rem; margin: 4px 0 10px; }
+  .btn:hover { background: var(--accent-2); }
 
-  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  ol.steps li { counter-increment: s; }
-  ol.steps li::before { content: counter(s); display: block; font: 700 2.4rem/1 "Frank Ruhl Libre", serif; color: var(--mark); margin-bottom: 12px; }
-  ol.steps p { font-size: .98rem; color: var(--ink-2); }
-  ol.steps code, p code, li code { font: 500 .9em ui-monospace, Menlo, monospace; background: var(--paper-2); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+  .note { border-inline-start: 4px solid var(--accent); background: var(--card); padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 22px 0; }
+  .note h4 { margin: 0 0 6px; font-size: 1.08rem; }
+  .note p { margin: 0 0 8px; }
 
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; }
-  .facts p { color: var(--ink-2); font-size: 1rem; }
+  .days { list-style: none; padding: 0; margin: 18px 0; }
+  .days li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .days b.d { color: var(--mark); }
+  .days p { margin: 0; }
+  .days .say { color: var(--ink-2); font-size: .96rem; }
 
-  details { border-bottom: 1px solid var(--line); padding: 18px 0; max-width: 760px; }
-  summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; list-style: none; }
+  dl.gloss { display: grid; grid-template-columns: 9rem 1fr; gap: 10px 20px; margin: 18px 0; }
+  dl.gloss dt { font-weight: 700; }
+  dl.gloss dd { margin: 0; color: var(--ink-2); }
+
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 700; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; float: left; color: var(--ink-2); font-weight: 400; }
-  details[open] summary::after { content: "−"; }
-  details p { margin: 12px 0 0; color: var(--ink-2); }
+  summary::before { content: "+"; display: inline-block; width: 1.3em; color: var(--ink-2); font-weight: 400; }
+  details[open] summary::before { content: "−"; }
+  details p { margin: 10px 0 0; color: var(--ink-2); max-width: 70ch; }
 
-  .final { text-align: center; padding-block: 88px; }
-  .final p { margin-inline: auto; color: var(--ink-2); }
-  footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--ink-2); font-size: .88rem; }
-  footer p { max-width: none; margin: 0 0 6px; }
+  .team { columns: 2; column-gap: 36px; padding: 0; list-style: none; margin: 16px 0; }
+  .team li { break-inside: avoid; padding-bottom: 10px; }
+  .team span { color: var(--ink-2); }
 
-  @media (max-width: 860px) {
-    .hero, .team, .split { grid-template-columns: 1fr; gap: 36px; }
-    .hero { padding-block: 28px 56px; }
-    ol.steps { grid-template-columns: 1fr 1fr; }
-    .facts { grid-template-columns: 1fr; gap: 24px; }
-    header.top nav { display: none; }
+  footer { border-top: 1px solid var(--line); padding-block: 26px 40px; color: var(--ink-2); font-size: .88rem; }
+  footer p { margin: 0 0 6px; }
+
+  .os-win [data-os="mac"], .os-mac [data-os="win"] { display: none !important; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 0; }
+    nav.toc { display: none; }
   }
-  @media (max-width: 520px) {
-    .roster { columns: 1; }
-    ol.steps { grid-template-columns: 1fr; }
-    .checklist li { grid-template-columns: 1fr; gap: 4px; }
-    section { padding-block: 56px; }
+  @media (max-width: 560px) {
+    .step { padding: 20px 18px; }
+    .team { columns: 1; }
+    .days li, dl.gloss { grid-template-columns: 1fr; gap: 2px; }
+    dl.gloss dd { margin-bottom: 10px; }
   }
-  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
-<body>
+<body class="os-win">
 <div class="wrap">
   <header class="top">
-    <a class="logo" href="#">Mate <span>· מטה</span></a>
-    <nav aria-label="ניווט">
-      <a href="#team">הצוות</a>
-      <a href="#before">מה צריך</a>
-      <a href="#start">יוצאים לדרך</a>
-      <a href="#faq">שאלות</a>
-    </nav>
+    <a class="logo" href="#">Mate</a>
+    <small>גרסה 0.1</small>
   </header>
 
-  <main>
-    <div class="hero">
-      <div>
-        <h1>ראש המטה שלך, וצוות שלם שלומד אותך.</h1>
-        <p class="lede">Mate היא מערכת עבודה עם Claude. אתם מדברים עם ראש מטה אחד, והוא מפעיל צוות של כותב, חוקר, פרקליט שטן, שער איכות ועוד, בעברית טובה ובלי לבזבז טוקנים.</p>
-        <div class="actions">
-          <a class="btn" href="mate.zip" download>הורדת Mate</a>
-          <a class="btn-quiet" href="#start">איך מתחילים</a>
-        </div>
-        <p class="meta">גרסה 0.1 · מק, ווינדוס ולינוקס · קובץ zip קטן</p>
+  <div class="hero">
+    <h1>מדריך התקנה והפעלה של Mate</h1>
+    <p class="lede">Mate היא <b>צוות AI שעובד בשבילכם</b>, בעברית: ראש מטה שאתם מדברים איתו, ותחתיו כותב, חוקר, פרקליט שטן, שער איכות ועוד.</p>
+    <p class="lede">המדריך הזה לוקח אתכם מאפס ועד העבודה הראשונה. לא צריך שום ידע טכני. עושים צעד אחד בכל פעם, ובסוף כל צעד יש בדיקה קצרה שמראה שהוא הצליח. בסך הכול בערך 20 דקות.</p>
+
+    <div class="os-pick" role="group" aria-labelledby="os-q">
+      <p id="os-q">באיזה מחשב אתם עובדים?</p>
+      <div class="os-buttons">
+        <button type="button" data-set="win" aria-pressed="true">Windows</button>
+        <button type="button" data-set="mac" aria-pressed="false">Mac</button>
       </div>
-      <div class="terminal" aria-label="התקנה מהטרמינל">
-        <p class="label">במק, אפשר גם שורה אחת בטרמינל. היא בודקת מה חסר ומורידה הכול:</p>
-        <code id="cmd">curl -fsSL https://mate.nirbosco.com/install.sh | bash</code>
-        <button type="button" id="copy">העתקה</button>
-        <p class="alt">רוצים לראות מה הסקריפט עושה לפני שמריצים? <a href="install.sh">הנה הוא</a>.</p>
-      </div>
+      <p class="hint">המדריך יציג רק את ההוראות למחשב שבחרתם. אפשר להחליף בכל רגע.</p>
     </div>
+  </div>
 
-    <section id="team">
-      <h2>צוות שעובד בשבילכם</h2>
-      <p class="intro">כל חבר צוות הוא סוכן אמיתי עם תפקיד צר, מודל שמתאים לו והקשר משלו. ראש המטה שולח אליו רק את מה שהוא צריך, ומקבל בחזרה תוצר, לא ערימת חומר.</p>
-      <div class="team">
-        <div class="chief">
-          <h3>ראש המטה</h3>
-          <p>מקשיב, מבין מה באמת צריך, מנתב לאיש הצוות הנכון ומחזיר תוצר בדוק. אתם מדברים רק איתו.</p>
-        </div>
-        <ul class="roster">
-          <li><b>כותב</b><span>כל טקסט שיוצא החוצה, בקול שלכם.</span></li>
-          <li><b>עורך</b><span>מהדק ומבהיר בלי לשנות את מה שרציתם להגיד.</span></li>
-          <li><b>פרקליט שטן</b><span>מוצא למה זה לא יעבוד, לפני שהשקעתם.</span></li>
-          <li><b>שער איכות</b><span>אף תוצר חשוב לא יוצא בלי שעבר דרכו.</span></li>
-          <li><b>חוקר</b><span>מביא מסקנות עם מקורות. "לא נמצא" זה גם ממצא.</span></li>
-          <li><b>אסטרטג</b><span>מסגר החלטה, שלוש חלופות, עמוד אחד.</span></li>
-          <li><b>מעצב</b><span>מצגות ודפים ברמה מקצועית, מימין לשמאל.</span></li>
-          <li><b>בונה</b><span>אתרים וכלים, עד קישור חי.</span></li>
-          <li><b>ארכיונאי</b><span>שומר שהזיכרון יהיה קטן, מדויק ושימושי.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>מה יש בפנים</h2>
-      <div class="facts">
-        <div>
-          <h3>סקילים שמרימים את הרמה</h3>
-          <p>עברית תקינה וטבעית עם בודק אוטומטי, קול אנושי בלי שאריות של מכונה, חשיבה ביקורתית ויצירתית, מחקר עם מקורות, מיומנויות וכשירויות, ועיצוב עם Impeccable.</p>
-        </div>
-        <div>
-          <h3>חיבור לכלים שלכם</h3>
-          <p>מייל, יומן, Google Drive, SharePoint ו-OneDrive, Notion, Canva ו-Figma, ולמי שבונה: GitHub, Vercel ו-Supabase. שום דבר לא נשלח בלי "כן" מפורש שלכם.</p>
-        </div>
-        <div>
-          <h3>מערכת שלומדת אתכם</h3>
-          <p>תיקון שחוזר שלוש פעמים הופך לכלל קבוע. דפוס עבודה שחוזר הופך להצעה לסקיל חדש. אחרי חודש, Mate של כל אחד נראית אחרת.</p>
-        </div>
-        <div>
-          <h3>חסכונית בטוקנים</h3>
-          <p>רק כ-11KB נטענים תמיד. כל סקיל נטען כשצריך אותו, מודל זול עושה את השגרה, ובקרה כבדה שמורה למה שבאמת יוצא לעולם.</p>
-        </div>
-        <div>
-          <h3>איכות שנאכפת בקוד</h3>
-          <p>בודק העברית רץ אוטומטית על כל קובץ שנכתב. תוצר שהשתנה אחרי שנבדק מאבד את האישור. אין "סמוך עליי".</p>
-        </div>
-        <div>
-          <h3>הכול אצלכם</h3>
-          <p>הזיכרון, הפרופיל והפרויקטים הם קבצי טקסט בתיקייה במחשב שלכם. אפשר לקרוא, לתקן, לגבות ולמחוק.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="before">
-      <div class="split">
-        <div>
-          <h2>מה צריך לפני</h2>
-          <ul class="checklist">
-            <li><span class="tag">חובה</span><div>מנוי Claude Pro או Max<small>Mate רצה על Claude Code, שכלול במנויים האלה.</small></div></li>
-            <li><span class="tag">חובה</span><div>אפליקציית Claude למחשב<small>מ-<a href="https://claude.ai/download">claude.ai/download</a>. העבודה נעשית בלשונית Code. מי שמעדיף טרמינל יכול להשתמש ב-Claude Code.</small></div></li>
-            <li><span class="tag">חובה</span><div>Python 3<small>במק: <code>xcode-select --install</code>. בווינדוס: <a href="https://www.python.org/downloads/">python.org</a>. משמש את בודק העברית ואת ניהול הפרויקטים.</small></div></li>
-            <li><span class="tag opt">לפי הצורך</span><div>Node.js<small>רק לעיצוב עם Impeccable ולבניית אתרים. <a href="https://nodejs.org">nodejs.org</a>.</small></div></li>
-            <li><span class="tag opt">לפי הצורך</span><div>חיבורים לכלים<small>בהגדרות Claude, תחת Connectors. Mate תלווה אתכם בזה ביום הראשון.</small></div></li>
-          </ul>
-        </div>
-        <div class="aside">
-          <h3>צריך Obsidian?</h3>
-          <p>לא. Claude מציג קבצי Markdown יפה, ו-Mate מסבירה לכם מה יש בכל קובץ כשצריך. Obsidian נחמד אם אתם אוהבים לדפדף בתיקייה כמו במחברת, אבל הוא לא חלק מהעבודה.</p>
-          <p>גם בטרמינל אין צורך. כל העבודה נעשית בשיחה.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="start">
-      <h2>יוצאים לדרך</h2>
-      <p class="intro">בערך עשר דקות מהורדה ועד תוצר ראשון שחוסך לכם זמן.</p>
-      <ol class="steps">
-        <li><h3>מורידים</h3><p>מורידים את <a href="mate.zip" download>mate.zip</a> ופורסים בתיקיית המסמכים, או מריצים את שורת ההתקנה במק.</p></li>
-        <li><h3>פותחים</h3><p>באפליקציית Claude, בלשונית Code, בוחרים את התיקייה <code>Mate</code>.</p></li>
-        <li><h3>מתכירים</h3><p>כותבים <b>"תכיר אותי"</b>. שבע שאלות, חיבור המייל והיומן אם תרצו, ושתיים־שלוש דוגמאות כתיבה שלכם.</p></li>
-        <li><h3>עובדים</h3><p>מבקשים משהו אמיתי: מייל שמחכה, סיכום פגישה, מסמך. ראש המטה ייקח את זה משם.</p></li>
+  <div class="layout">
+    <nav class="toc" aria-label="תוכן המדריך">
+      <p>במדריך</p>
+      <ol>
+        <li><a class="part" href="#part1">א. מה צריך לפני</a></li>
+        <li><a href="#s1">1. מנוי Claude</a></li>
+        <li><a href="#s2">2. אפליקציית Claude</a></li>
+        <li><a href="#s3">3. הכנת המחשב</a></li>
+        <li><a class="part" href="#part2">ב. התקנת Mate</a></li>
+        <li><a href="#s4">4. הורדה ופריסה</a></li>
+        <li><a class="part" href="#part3">ג. הפעלה ראשונה</a></li>
+        <li><a href="#s5">5. פתיחה ב-Claude</a></li>
+        <li><a href="#s6">6. "תכיר אותי"</a></li>
+        <li><a class="part" href="#part4">ד. השבוע הראשון</a></li>
+        <li><a class="part" href="#gloss">מילון מושגים</a></li>
+        <li><a class="part" href="#help">נתקעתם?</a></li>
       </ol>
-    </section>
+    </nav>
 
-    <section id="faq">
-      <h2>כדאי לדעת</h2>
-      <details>
-        <summary>מה ההבדל מסתם לדבר עם Claude?</summary>
-        <p>Claude לבד הוא עובד מוכשר אחד. Mate נותנת לו צוות, שיטת עבודה, סטנדרט איכות כתוב, וזיכרון שמשתפר מהתיקונים שלכם. ההבדל מורגש בעיקר בעבודה חוזרת ובתוצרים שיוצאים החוצה.</p>
-      </details>
-      <details>
-        <summary>זה ישלח מיילים או ימחק קבצים בשמי?</summary>
-        <p>לא. קריאה וחיפוש מותרים כשהמשימה דורשת. שליחה, שיתוף, מחיקה, פרסום או הזמנה ביומן קורים רק אחרי "כן" מפורש שלכם על הפעולה הספציפית. ברירת המחדל היא טיוטה.</p>
-      </details>
-      <details>
-        <summary>כמה זה עולה בטוקנים?</summary>
-        <p>הודעה קצרה עם בדיקת עברית עולה סנטים בודדים. מסמך חשוב עם מחקר, פרקליט שטן ושער איכות עולה יותר, ובצדק. אתם קובעים את דרגת האיכות לכל משימה.</p>
-      </details>
-      <details>
-        <summary>מה קורה כשיוצאת גרסה חדשה?</summary>
-        <p>הליבה מתעדכנת, והתיקיות שלכם (<code>user</code>, <code>projects</code>, <code>knowledge</code>) לא נדרסות. כל מה ש-Mate למדה עליכם נשאר.</p>
-      </details>
-      <details>
-        <summary>זה עובד גם באנגלית?</summary>
-        <p>כן. Mate נבנתה בעברית ומצטיינת בה, אבל הצוות עובד בכל שפה שתכתבו בה.</p>
-      </details>
-    </section>
+    <main>
+      <div class="part-head" id="part1">
+        <p class="kicker">חלק א</p>
+        <h2>מה צריך לפני שמתחילים</h2>
+        <p>שלושה דברים, ועושים כל אחד פעם אחת בלבד. אם משהו כבר מותקן אצלכם, עשו את הבדיקה שבסוף הצעד ודלגו הלאה.</p>
+      </div>
 
-    <div class="final">
-      <h2>מתחילים?</h2>
-      <p>הורדה אחת, "תכיר אותי", ויש לכם מטה.</p>
-      <p><a class="btn" href="mate.zip" download>הורדת Mate</a></p>
-    </div>
-  </main>
+      <section class="step" id="s1">
+        <h3><span class="n">1</span>מנוי Claude בתשלום</h3>
+        <p class="why">Mate רצה בתוך Claude, ומשתמשת בחלק שנקרא Claude Code. הוא כלול רק במנויים בתשלום.</p>
+        <ol>
+          <li>היכנסו ל-<a href="https://claude.ai">claude.ai</a> והירשמו, או התחברו אם כבר יש לכם חשבון.</li>
+          <li>לחצו על השם שלכם בפינה, ואז על <b>Upgrade</b> או <b>Settings ← Billing</b>.</li>
+          <li>בחרו <b>Pro</b>. אם אתם מתכננים לעבוד עם Mate כמה שעות ביום, <b>Max</b> ייתן לכם יותר מקום לעבודה.</li>
+        </ol>
+        <div class="done"><b>✓ הצלחתם אם:</b> ליד השם שלכם ב-claude.ai כתוב Pro או Max.</div>
+      </section>
+
+      <section class="step" id="s2">
+        <h3><span class="n">2</span>אפליקציית Claude למחשב</h3>
+        <p class="why">באפליקציה יש לשונית בשם <b>Code</b>, ובה Mate עובדת. האתר בדפדפן לא מספיק, כי Mate צריכה לקרוא ולכתוב קבצים בתיקייה במחשב שלכם.</p>
+        <ol>
+          <li>היכנסו ל-<a href="https://claude.ai/download">claude.ai/download</a>.</li>
+          <li data-os="win">לחצו על ההורדה ל-<b>Windows</b>, פתחו את הקובץ שירד ואשרו את ההתקנה.</li>
+          <li data-os="mac">לחצו על ההורדה ל-<b>Mac</b>, פתחו את הקובץ שירד וגררו את Claude לתיקיית <b>Applications</b>.</li>
+          <li>פתחו את האפליקציה והתחברו עם אותו חשבון משלב 1.</li>
+        </ol>
+        <div class="done"><b>✓ הצלחתם אם:</b> האפליקציה פתוחה, ולמעלה יש כמה לשוניות, ואחת מהן היא <b>Code</b>.</div>
+      </section>
+
+      <section class="step" id="s3">
+        <h3><span class="n">3</span>הכנת המחשב</h3>
+        <p class="why">ל-Mate יש כמה כלים קטנים, למשל בודק עברית אוטומטי, והם צריכים תוכנה בשם Python. <span data-os="win">ב-Windows צריך גם תוכנה בשם Git, שבעזרתה Claude מריץ פקודות.</span> מתקינים פעם אחת ושוכחים מזה.</p>
+
+        <div data-os="win">
+          <p><b>התקנת Python</b></p>
+          <ol>
+            <li>פתחו את <b>Microsoft Store</b>: לחצו על כפתור התחל וכתבו Store.</li>
+            <li>חפשו <b>Python</b>, ובחרו את הגרסה החדשה ביותר שמתחילה ב-3 (למשל Python 3.13).</li>
+            <li>לחצו <b>Get</b> או <b>התקן</b>, וחכו שתסתיים ההתקנה.</li>
+          </ol>
+          <p><b>התקנת Git</b></p>
+          <ol>
+            <li>היכנסו ל-<a href="https://git-scm.com/download/win">git-scm.com/download/win</a>. ההורדה מתחילה לבד.</li>
+            <li>פתחו את הקובץ שירד, ולחצו <b>Next</b> בכל המסכים בלי לשנות כלום. בסוף לחצו <b>Finish</b>.</li>
+          </ol>
+          <p><b>בדיקה:</b> לחצו על כפתור התחל, כתבו <b>PowerShell</b> ופתחו אותו. נפתח חלון כהה שאפשר להקליד בו. הקלידו <code>python3 --version</code> ולחצו <kbd>Enter</kbd>.</p>
+        </div>
+
+        <div data-os="mac">
+          <ol>
+            <li>פתחו את <b>Terminal</b>: לחצו <kbd>⌘</kbd> + <kbd>רווח</kbd>, כתבו Terminal ולחצו <kbd>Enter</kbd>. נפתח חלון שאפשר להקליד בו.</li>
+            <li>העתיקו את השורה <code>xcode-select --install</code>, הדביקו אותה בחלון ולחצו <kbd>Enter</kbd>.</li>
+            <li>ייפתח חלון של Apple. לחצו <b>Install</b> ואשרו. ההתקנה לוקחת 5 עד 15 דקות.</li>
+          </ol>
+          <p><b>בדיקה:</b> באותו חלון Terminal הקלידו <code>python3 --version</code> ולחצו <kbd>Enter</kbd>.</p>
+        </div>
+
+        <div class="done"><b>✓ הצלחתם אם:</b> מופיעה שורה כמו <code>Python 3.13.1</code>. המספרים אחרי ה-3 לא משנים.</div>
+        <div class="stuck" data-os="win"><b>כתוב "not recognized" או שנפתח Microsoft Store?</b> סגרו את PowerShell, פתחו אותו מחדש ונסו שוב. אם עדיין לא עובד, הפעילו מחדש את המחשב.</div>
+        <div class="stuck" data-os="mac"><b>כתוב "already installed"?</b> מצוין, הכלים כבר מותקנים אצלכם. אפשר להמשיך.</div>
+      </section>
+
+      <div class="part-head" id="part2">
+        <p class="kicker">חלק ב</p>
+        <h2>התקנת Mate</h2>
+        <p>Mate היא תיקייה של קבצים. אתם מורידים אותה, פורסים אותה בתיקיית המסמכים, וזהו.</p>
+      </div>
+
+      <section class="step" id="s4">
+        <h3><span class="n">4</span>הורדה ופריסה</h3>
+        <p class="why">ההורדה היא קובץ zip, כלומר תיקייה ארוזה. צריך "לחלץ" אותו כדי לקבל תיקייה רגילה.</p>
+        <a class="btn" href="mate.zip" download>הורדת Mate</a>
+        <ol data-os="win">
+          <li>פתחו את תיקיית <b>הורדות</b> (Downloads) ומצאו את <b>mate.zip</b>.</li>
+          <li>לחצו עליו בכפתור הימני של העכבר ובחרו <b>חלץ הכול</b> (Extract All).</li>
+          <li>בחלון שנפתח לחצו <b>עיון</b> (Browse), בחרו את תיקיית <b>מסמכים</b> (Documents) ולחצו <b>חלץ</b>.</li>
+        </ol>
+        <ol data-os="mac">
+          <li>פתחו את תיקיית <b>Downloads</b> ולחצו פעמיים על <b>mate.zip</b>. תופיע תיקייה בשם <b>Mate</b>.</li>
+          <li>גררו את התיקייה <b>Mate</b> לתיקיית <b>Documents</b>.</li>
+        </ol>
+        <div class="done"><b>✓ הצלחתם אם:</b> בתיקיית המסמכים יש תיקייה בשם <b>Mate</b>, ובתוכה קבצים כמו <code>AGENTS.md</code> ו-<code>README.md</code>.</div>
+
+        <div class="shortcut" data-os="win">
+          <p>קיצור דרך למי שמרגיש בנוח: פקודה אחת ב-PowerShell בודקת מה חסר, מורידה ופורסת. (<a href="install.ps1">מה היא עושה</a>)</p>
+          <code class="cmd">irm https://mate.nirbosco.com/install.ps1 | iex</code>
+          <button type="button" class="copy">העתקה</button>
+        </div>
+        <div class="shortcut" data-os="mac">
+          <p>קיצור דרך למי שמרגיש בנוח: פקודה אחת ב-Terminal בודקת מה חסר, מורידה ופורסת. (<a href="install.sh">מה היא עושה</a>)</p>
+          <code class="cmd">curl -fsSL https://mate.nirbosco.com/install.sh | bash</code>
+          <button type="button" class="copy">העתקה</button>
+        </div>
+      </section>
+
+      <div class="part-head" id="part3">
+        <p class="kicker">חלק ג</p>
+        <h2>הפעלה ראשונה</h2>
+        <p>מכאן והלאה הכול קורה בשיחה עם Claude. כותבים בעברית רגילה, כמו לעמית לעבודה.</p>
+      </div>
+
+      <section class="step" id="s5">
+        <h3><span class="n">5</span>פותחים את Mate ב-Claude</h3>
+        <ol>
+          <li>פתחו את אפליקציית Claude ועברו ללשונית <b>Code</b>.</li>
+          <li>פתחו שיחה חדשה. Claude יבקש לבחור <b>תיקיית עבודה</b> (folder).</li>
+          <li>בחרו את התיקייה <b>Mate</b> שבתוך המסמכים. חשוב לבחור את <b>Mate</b> עצמה, ולא את תיקיית המסמכים כולה.</li>
+          <li>אם Claude שואל אם לסמוך על התיקייה (Trust), אשרו.</li>
+        </ol>
+        <div class="done"><b>✓ הצלחתם אם:</b> כשאתם כותבים <b>"מי אתה?"</b>, Claude עונה שהוא ראש המטה של Mate.</div>
+      </section>
+
+      <section class="step" id="s6">
+        <h3><span class="n">6</span>כותבים "תכיר אותי"</h3>
+        <p class="why">זו ההיכרות. Mate לומדת מי אתם, על מה אתם עובדים ואיך אתם כותבים, וכל מה שהיא עושה אחר כך נבנה על זה.</p>
+        <ol>
+          <li>כתבו בשיחה: <b>תכיר אותי</b>.</li>
+          <li>Mate תשאל עד שבע שאלות, אחת בכל פעם. תענו בקצרה ובחופשיות. אין תשובות לא נכונות.</li>
+          <li>היא תציע לחבר את המייל והיומן שלכם. זה לא חובה, וזה עוזר מאוד. היא רק קוראת, ולא שולחת או מוחקת כלום בלי אישור שלכם.</li>
+          <li>היא תבקש שתדביקו 2 או 3 טקסטים שכתבתם ואתם מרוצים מהם, למשל מייל, פוסט או מסמך. מהם היא לומדת את הקול שלכם.</li>
+          <li>בסוף היא תציע משימה אמיתית ראשונה, כזאת שחוסכת לכם זמן כבר היום.</li>
+        </ol>
+        <div class="done"><b>✓ הצלחתם אם:</b> Mate מציגה לכם סיכום קצר של מי שאתם, ואתם מרגישים שהיא הבינה. אם משהו לא מדויק, פשוט תתקנו אותה.</div>
+      </section>
+
+      <div class="note">
+        <h4>כש-Claude מבקש אישור</h4>
+        <p>מדי פעם יופיע חלון שמבקש אישור לפעולה. קראו מה כתוב בו לפני שאתם לוחצים.</p>
+        <p><b>אם זו קריאה או עריכה של קבצים בתוך התיקייה Mate</b>, אפשר לבחור באפשרות שמאשרת לכל השיחה, כדי שלא תצטרכו לאשר כל פעולה בנפרד.</p>
+        <p><b>אם מדובר בשליחת מייל או הודעה, במחיקה או בפרסום</b>, אשרו רק אם באמת ביקשתם את זה.</p>
+      </div>
+
+      <div class="part-head" id="part4">
+        <p class="kicker">חלק ד</p>
+        <h2>השבוע הראשון</h2>
+        <p>Mate משתפרת ככל שעובדים איתה. הנה מסלול קצר שמראה את רוב היכולות שלה. כל יום לוקח כמה דקות, והמשפטים בצד הם דוגמאות למה אפשר לכתוב.</p>
+      </div>
+      <ul class="days">
+        <li><b class="d">יום 1</b><div><p>משימה קטנה ואמיתית: מייל שמחכה לתשובה, הודעה לצוות או סיכום של פגישה.</p><p class="say">"תנסח תשובה למייל מדנה על התקציב: אני מסכים, אבל רק מינואר"</p></div></li>
+        <li><b class="d">יום 2</b><div><p>אם חיברתם את המייל והיומן, בקשו תמונת מצב.</p><p class="say">"מה על הפרק השבוע? מה מחכה לי?"</p></div></li>
+        <li><b class="d">יום 3</b><div><p>מסמך חשוב. תראו איך פרקליט השטן תוקף את הרעיון ושער האיכות בודק את התוצאה.</p><p class="say">"תכתוב הצעה של עמוד אחד ל... זה חשוב, דרגה 2"</p></div></li>
+        <li><b class="d">יום 4</b><div><p>תקנו אותה. כל תיקון נשמר, ותיקון שחוזר שלוש פעמים הופך לכלל קבוע.</p><p class="say">"אני אף פעם לא כותב 'בברכה', תמיד 'תודה'"</p></div></li>
+        <li><b class="d">יום 5</b><div><p>בקשו ממנה לסכם מה היא למדה עליכם, ותקנו מה שלא נכון.</p><p class="say">"תסכם מה למדת עליי השבוע"</p></div></li>
+      </ul>
+      <p>אחרי השבוע הראשון, כש-Mate תזהה שאתם עושים משהו שוב ושוב, היא תציע להפוך אותו לסקיל, כלומר לשיטת עבודה קבועה. ככה, עם הזמן, Mate של כל אחד נראית אחרת.</p>
+
+      <div class="part-head">
+        <h2>מי בצוות</h2>
+        <p>אתם מדברים רק עם ראש המטה. הוא מחליט מי מהצוות עושה מה.</p>
+      </div>
+      <ul class="team">
+        <li><b>ראש המטה</b>: <span>מבין מה צריך, מחלק עבודה, מחזיר תוצר.</span></li>
+        <li><b>כותב</b>: <span>כל טקסט שיוצא החוצה, בקול שלכם.</span></li>
+        <li><b>עורך</b>: <span>מהדק ומבהיר בלי לשנות את הכוונה.</span></li>
+        <li><b>פרקליט שטן</b>: <span>מוצא למה זה לא יעבוד, לפני שהשקעתם.</span></li>
+        <li><b>שער איכות</b>: <span>בודק כל תוצר חשוב לפני שהוא יוצא.</span></li>
+        <li><b>חוקר</b>: <span>מביא תשובות עם מקורות.</span></li>
+        <li><b>אסטרטג</b>: <span>עוזר להחליט: חלופות והמלצה בעמוד אחד.</span></li>
+        <li><b>מעצב</b>: <span>מצגות ודפים ברמה מקצועית.</span></li>
+        <li><b>בונה</b>: <span>אתרים וכלים, עד קישור שעובד.</span></li>
+        <li><b>ארכיונאי</b>: <span>שומר על הזיכרון מסודר ושימושי.</span></li>
+      </ul>
+
+      <div class="part-head" id="gloss">
+        <h2>מילון מושגים</h2>
+      </div>
+      <dl class="gloss">
+        <dt>Claude Code</dt><dd>החלק ב-Claude שיודע לעבוד עם קבצים במחשב שלכם. באפליקציה הוא נמצא בלשונית Code.</dd>
+        <dt>תיקיית עבודה</dt><dd>התיקייה ש-Claude עובד בתוכה. אצלכם זו התיקייה Mate.</dd>
+        <dt>zip וחילוץ</dt><dd>zip הוא תיקייה ארוזה בקובץ אחד. "חילוץ" פותח אותו בחזרה לתיקייה רגילה.</dd>
+        <dt>PowerShell / Terminal</dt><dd>חלון שמקלידים בו פקודות. צריך אותו רק פעם אחת, בשלב ההכנה.</dd>
+        <dt>סוכן</dt><dd>חבר צוות עם תפקיד אחד, למשל כותב או חוקר. ראש המטה מפעיל אותו בשבילכם.</dd>
+        <dt>סקיל</dt><dd>שיטת עבודה כתובה, למשל איך כותבים עברית טובה. Mate טוענת אותו רק כשצריך.</dd>
+        <dt>קונקטור</dt><dd>חיבור לכלי שלכם, כמו מייל, יומן או Drive. מחברים אותו בהגדרות של Claude, תחת Connectors.</dd>
+        <dt>טוקנים</dt><dd>היחידה שבה נמדדת העבודה של Claude. Mate בנויה כך שתבזבז כמה שפחות מהם.</dd>
+      </dl>
+
+      <div class="part-head" id="help">
+        <h2>נתקעתם?</h2>
+      </div>
+      <details>
+        <summary>אין לי לשונית Code באפליקציה</summary>
+        <p>בדקו שהאפליקציה מעודכנת לגרסה האחרונה, ושאתם מחוברים עם חשבון Pro או Max. בחשבון חינמי הלשונית לא זמינה.</p>
+      </details>
+      <details>
+        <summary>Claude לא מכיר את Mate ועונה כמו Claude רגיל</summary>
+        <p>כנראה נבחרה תיקייה לא נכונה. פתחו שיחה חדשה ובחרו את התיקייה <b>Mate</b> עצמה, זו שיש בה את הקובץ AGENTS.md.</p>
+      </details>
+      <details>
+        <summary>מופיעה שגיאה שקשורה ל-python3</summary>
+        <p>חזרו לצעד 3 ובדקו ש-Python מותקן. <span data-os="win">ב-Windows, אחרי ההתקנה מה-Store, סגרו ופתחו מחדש את אפליקציית Claude.</span><span data-os="mac">ב-Mac, ודאו שהתקנת הכלים של Apple הסתיימה.</span></p>
+      </details>
+      <details>
+        <summary>Claude מבקש אישור על כל דבר קטן</summary>
+        <p>כשמופיע חלון אישור לקריאה או לעריכה של קבצים בתוך Mate, בחרו באפשרות שמאשרת לכל השיחה. ראו את התיבה "כש-Claude מבקש אישור" למעלה.</p>
+      </details>
+      <details>
+        <summary>הגעתי למגבלת שימוש</summary>
+        <p>למנויים יש מכסת שימוש שמתחדשת. אם זה קורה לכם הרבה, שקלו לעבור ל-Max. Mate עצמה בנויה כך שתחסוך: היא משתמשת בבדיקות כבדות רק במשימות חשובות.</p>
+      </details>
+      <details>
+        <summary>אפשר לעבוד גם באנגלית?</summary>
+        <p>כן. Mate נבנתה בעברית ומצטיינת בה, אבל היא עונה בשפה שבה כותבים לה.</p>
+      </details>
+      <details>
+        <summary>איפה נשמר המידע שלי?</summary>
+        <p>בתיקייה Mate במחשב שלכם. הפרופיל, הזיכרון והפרויקטים הם קבצי טקסט שאפשר לפתוח, לתקן, לגבות ולמחוק. כשתצא גרסה חדשה, המידע הזה לא יימחק.</p>
+      </details>
+    </main>
+  </div>
 
   <footer>
-    <p>Mate · מטה, גרסה 0.1, מאת <a href="https://nirbosco.com">ניר בוסקו</a>.</p>
+    <p>Mate, גרסה 0.1, מאת <a href="https://nirbosco.com">ניר בוסקו</a>.</p>
     <p>מנוע העיצוב: <a href="https://github.com/pbakaus/impeccable">Impeccable</a> (Apache 2.0). Claude הוא סימן מסחרי של Anthropic. Mate אינה מוצר של Anthropic.</p>
   </footer>
 </div>
 <script>
-  document.getElementById('copy').addEventListener('click', function () {
-    var b = this;
-    navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function () {
-      b.textContent = 'הועתק';
-      setTimeout(function () { b.textContent = 'העתקה'; }, 1800);
+  (function () {
+    var body = document.body;
+    function setOS(os) {
+      body.classList.remove('os-win', 'os-mac');
+      body.classList.add('os-' + os);
+      document.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === os ? 'true' : 'false'); });
+      try { localStorage.setItem('mate-os', os); } catch (e) {}
+    }
+    var saved = null; try { saved = localStorage.getItem('mate-os'); } catch (e) {}
+    setOS(saved || (/Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win'));
+    document.querySelectorAll('[data-set]').forEach(function (b) { b.addEventListener('click', function () { setOS(b.dataset.set); }); });
+    document.querySelectorAll('.copy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var code = b.parentNode.querySelector('.cmd').textContent;
+        navigator.clipboard.writeText(code).then(function () { b.textContent = 'הועתק'; setTimeout(function () { b.textContent = 'העתקה'; }, 1800); });
+      });
     });
-  });
+  })();
 </script>
 </body>
 </html>

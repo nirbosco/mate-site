@@ -41,8 +41,9 @@ fi
 echo "Downloading Mate to: $DEST"
 TMP="$(mktemp -d)"
 curl -fsSL "$URL" -o "$TMP/mate.zip"
-mkdir -p "$DEST"
-unzip -q "$TMP/mate.zip" -d "$DEST"
+unzip -q "$TMP/mate.zip" -d "$TMP/x"
+mkdir -p "$(dirname "$DEST")"
+mv "$TMP/x/Mate" "$DEST"
 rm -rf "$TMP"
 ok "Mate is installed"
 
