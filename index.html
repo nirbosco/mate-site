@@ -146,7 +146,7 @@
         <li><a class="part" href="#part1">א. מה צריך לפני</a></li>
         <li><a href="#s1">1. מנוי Claude</a></li>
         <li><a href="#s2">2. אפליקציית Claude</a></li>
-        <li><a href="#s3">3. הכנת המחשב</a></li>
+        <li><a href="#s3">3. תוכנות עזר</a></li>
         <li><a class="part" href="#part2">ב. התקנת Mate</a></li>
         <li><a href="#s4">4. הורדה ופריסה</a></li>
         <li><a class="part" href="#part3">ג. הפעלה ראשונה</a></li>
@@ -162,7 +162,7 @@
       <div class="part-head" id="part1">
         <p class="kicker">חלק א</p>
         <h2>מה צריך לפני שמתחילים</h2>
-        <p>שלושה דברים, ועושים כל אחד פעם אחת בלבד. אם משהו כבר מותקן אצלכם, עשו את הבדיקה שבסוף הצעד ודלגו הלאה.</p>
+        <p>שלושה צעדים, ועושים כל אחד פעם אחת בלבד. אם משהו כבר מותקן אצלכם, עשו את הבדיקה שבסוף הצעד ודלגו הלאה.</p>
       </div>
 
       <section class="step" id="s1">
@@ -189,8 +189,8 @@
       </section>
 
       <section class="step" id="s3">
-        <h3><span class="n">3</span>הכנת המחשב</h3>
-        <p class="why">ל-Mate יש כמה כלים קטנים, למשל בודק עברית אוטומטי, והם צריכים תוכנה בשם Python. <span data-os="win">ב-Windows צריך גם תוכנה בשם Git, שבעזרתה Claude מריץ פקודות.</span> מתקינים פעם אחת ושוכחים מזה.</p>
+        <h3><span class="n">3</span>תוכנות עזר: Python ו-Node.js</h3>
+        <p class="why">Mate צריכה כמה תוכנות עזר. <b>Python</b> מריץ את הכלים שלה, למשל את בודק העברית האוטומטי. <b>Node.js</b> מריץ את מנוע העיצוב ואת הכלים לבניית אתרים. <span data-os="win">ב-Windows צריך גם את <b>Git</b>, שבעזרתו Claude מריץ פקודות. </span>מתקינים פעם אחת ושוכחים מזה.</p>
 
         <div data-os="win">
           <p><b>התקנת Python</b></p>
@@ -204,22 +204,34 @@
             <li>היכנסו ל-<a href="https://git-scm.com/download/win">git-scm.com/download/win</a>. ההורדה מתחילה לבד.</li>
             <li>פתחו את הקובץ שירד, ולחצו <b>Next</b> בכל המסכים בלי לשנות כלום. בסוף לחצו <b>Finish</b>.</li>
           </ol>
-          <p><b>בדיקה:</b> לחצו על כפתור התחל, כתבו <b>PowerShell</b> ופתחו אותו. נפתח חלון כהה שאפשר להקליד בו. הקלידו <code>python3 --version</code> ולחצו <kbd>Enter</kbd>.</p>
+          <p><b>התקנת Node.js</b></p>
+          <ol>
+            <li>היכנסו ל-<a href="https://nodejs.org">nodejs.org</a> ולחצו על הכפתור הגדול של ההורדה (הגרסה שמסומנת <b>LTS</b>).</li>
+            <li>פתחו את הקובץ שירד, ולחצו <b>Next</b> בכל המסכים בלי לשנות כלום. בסוף לחצו <b>Finish</b>.</li>
+          </ol>
+          <p><b>בדיקה:</b> לחצו על כפתור התחל, כתבו <b>PowerShell</b> ופתחו אותו. נפתח חלון כהה שאפשר להקליד בו. הקלידו <code>python3 --version</code> ולחצו <kbd>Enter</kbd>, ואחר כך <code>node --version</code> ולחצו <kbd>Enter</kbd>.</p>
         </div>
 
         <div data-os="mac">
           <ol>
             <li>פתחו את <b>Terminal</b>: לחצו <kbd>⌘</kbd> + <kbd>רווח</kbd>, כתבו Terminal ולחצו <kbd>Enter</kbd>. נפתח חלון שאפשר להקליד בו.</li>
             <li>העתיקו את השורה <code>xcode-select --install</code>, הדביקו אותה בחלון ולחצו <kbd>Enter</kbd>.</li>
-            <li>ייפתח חלון של Apple. לחצו <b>Install</b> ואשרו. ההתקנה לוקחת 5 עד 15 דקות.</li>
+            <li>ייפתח חלון של Apple. לחצו <b>Install</b> ואשרו. ההתקנה לוקחת 5 עד 15 דקות. זה מתקין את Python ואת Git.</li>
+            <li>היכנסו ל-<a href="https://nodejs.org">nodejs.org</a> ולחצו על הכפתור הגדול של ההורדה (הגרסה שמסומנת <b>LTS</b>). פתחו את הקובץ שירד ולחצו <b>Continue</b> עד הסוף. המחשב יבקש את הסיסמה שלו: זו סיסמת הכניסה למק.</li>
           </ol>
-          <p><b>בדיקה:</b> באותו חלון Terminal הקלידו <code>python3 --version</code> ולחצו <kbd>Enter</kbd>.</p>
+          <p><b>בדיקה:</b> בחלון Terminal הקלידו <code>python3 --version</code> ולחצו <kbd>Enter</kbd>, ואחר כך <code>node --version</code> ולחצו <kbd>Enter</kbd>.</p>
         </div>
 
-        <div class="done"><b>✓ הצלחתם אם:</b> מופיעה שורה כמו <code>Python 3.13.1</code>. המספרים אחרי ה-3 לא משנים.</div>
+        <div class="done"><b>✓ הצלחתם אם:</b> הפקודה הראשונה מחזירה שורה כמו <code>Python 3.13.1</code>, והשנייה שורה כמו <code>v24.11.0</code>. המספרים המדויקים לא משנים.</div>
         <div class="stuck" data-os="win"><b>כתוב "not recognized" או שנפתח Microsoft Store?</b> סגרו את PowerShell, פתחו אותו מחדש ונסו שוב. אם עדיין לא עובד, הפעילו מחדש את המחשב.</div>
         <div class="stuck" data-os="mac"><b>כתוב "already installed"?</b> מצוין, הכלים כבר מותקנים אצלכם. אפשר להמשיך.</div>
       </section>
+
+      <div class="note">
+        <h4>רוצים ש-Mate תבנה גם אתרים וכלים? (לא חובה)</h4>
+        <p>פתחו שלושה חשבונות חינמיים: <a href="https://github.com/signup">GitHub</a> שומר את הקוד, <a href="https://vercel.com/signup">Vercel</a> מעלה אתרים לאוויר, ו-<a href="https://supabase.com/dashboard/sign-up">Supabase</a> מחזיק נתונים. הכי פשוט להירשם לשלושתם עם אותו חשבון Google או GitHub.</p>
+        <p>זה הכול. בפעם הראשונה שתבקשו לבנות משהו, Mate תחבר אותם בעצמה. ייפתח דפדפן, ואתם רק מאשרים שם. סיסמאות לא נכתבות בשיחה.</p>
+      </div>
 
       <div class="part-head" id="part2">
         <p class="kicker">חלק ב</p>
@@ -329,6 +341,7 @@
         <dt>Claude Code</dt><dd>החלק ב-Claude שיודע לעבוד עם קבצים במחשב שלכם. באפליקציה הוא נמצא בלשונית Code.</dd>
         <dt>תיקיית עבודה</dt><dd>התיקייה ש-Claude עובד בתוכה. אצלכם זו התיקייה Mate.</dd>
         <dt>zip וחילוץ</dt><dd>zip הוא תיקייה ארוזה בקובץ אחד. "חילוץ" פותח אותו בחזרה לתיקייה רגילה.</dd>
+        <dt>Python, Node.js</dt><dd>תוכנות שמריצות את הכלים של Mate. מתקינים פעם אחת ולא נוגעים בהן יותר.</dd>
         <dt>PowerShell / Terminal</dt><dd>חלון שמקלידים בו פקודות. צריך אותו רק פעם אחת, בשלב ההכנה.</dd>
         <dt>סוכן</dt><dd>חבר צוות עם תפקיד אחד, למשל כותב או חוקר. ראש המטה מפעיל אותו בשבילכם.</dd>
         <dt>סקיל</dt><dd>שיטת עבודה כתובה, למשל איך כותבים עברית טובה. Mate טוענת אותו רק כשצריך.</dd>
@@ -348,8 +361,8 @@
         <p>כנראה נבחרה תיקייה לא נכונה. פתחו שיחה חדשה ובחרו את התיקייה <b>Mate</b> עצמה, זו שיש בה את הקובץ AGENTS.md.</p>
       </details>
       <details>
-        <summary>מופיעה שגיאה שקשורה ל-python3</summary>
-        <p>חזרו לצעד 3 ובדקו ש-Python מותקן. <span data-os="win">ב-Windows, אחרי ההתקנה מה-Store, סגרו ופתחו מחדש את אפליקציית Claude.</span><span data-os="mac">ב-Mac, ודאו שהתקנת הכלים של Apple הסתיימה.</span></p>
+        <summary>מופיעה שגיאה שקשורה ל-python3 או ל-node</summary>
+        <p>חזרו לצעד 3 ובדקו ששתי הפקודות עובדות. <span data-os="win">ב-Windows, אחרי התקנה, סגרו ופתחו מחדש את אפליקציית Claude, כדי שתכיר את התוכנות החדשות.</span><span data-os="mac">ב-Mac, ודאו שהתקנת הכלים של Apple הסתיימה.</span></p>
       </details>
       <details>
         <summary>Claude מבקש אישור על כל דבר קטן</summary>

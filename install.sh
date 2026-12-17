@@ -24,11 +24,11 @@ else miss "Claude is missing. Download the app: https://claude.ai/download (a Pr
 if python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3,9) else 1)' >/dev/null 2>&1; then ok "Python 3"
 else miss "Python 3 is missing. Run: xcode-select --install  (Apple's free developer tools)"; NEED=1; fi
 
-if command -v node >/dev/null 2>&1; then ok "Node.js (optional, for design and building sites)"
-else miss "Node.js (optional): needed only for design and building sites. https://nodejs.org"; fi
+if command -v node >/dev/null 2>&1; then ok "Node.js"
+else miss "Node.js is missing. Download the LTS version: https://nodejs.org"; NEED=1; fi
 
-if command -v git >/dev/null 2>&1; then ok "git (optional)"
-else miss "git (optional): installed together with xcode-select --install"; fi
+if command -v git >/dev/null 2>&1; then ok "git"
+else miss "git is missing. Run: xcode-select --install"; NEED=1; fi
 
 echo ""
 if [ -e "$DEST" ]; then

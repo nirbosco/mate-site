@@ -14,6 +14,8 @@ if ((Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path "$env:LOCA
 else { Miss "Claude is missing. Download the app: https://claude.ai/download (a Pro or Max plan is required)"; $need = $true }
 if (Get-Command python3 -ErrorAction SilentlyContinue) { Ok "Python 3" }
 else { Miss "Python 3 is missing. Install 'Python 3.13' from the Microsoft Store"; $need = $true }
+if (Get-Command node -ErrorAction SilentlyContinue) { Ok "Node.js" }
+else { Miss "Node.js is missing. Download the LTS version: https://nodejs.org"; $need = $true }
 if (Get-Command git -ErrorAction SilentlyContinue) { Ok "Git" }
 else { Miss "Git is missing. Download it: https://git-scm.com/download/win"; $need = $true }
 
